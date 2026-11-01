@@ -2,6 +2,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { BarChart3, ChefHat, LogOut, Menu, ReceiptText, Users, X } from "lucide-react";
 import { canAccessAdmin, canAccessCashier, canAccessKitchen, supabase, type StaffProfile } from "@/lib/supabase";
+import { ServiceRequests } from "@/components/ServiceRequests";
 
 type Props = {
   profile: StaffProfile;
@@ -52,7 +53,7 @@ export function AppShell({ profile, active, title, subtitle, restaurantName = "R
     <div className="lg:pl-64">
       <header className={`sticky top-0 z-20 flex min-h-[76px] items-center justify-between gap-3 border-b px-4 py-3 sm:px-6 ${darkContent ? "border-slate-700 bg-slate-900/95 text-white" : "border-slate-200 bg-white/95 text-slate-900"} backdrop-blur`}>
         <div className="flex min-w-0 items-center gap-3"><button onClick={() => setOpen(true)} className={`rounded-xl border p-2 lg:hidden ${darkContent ? "border-slate-700" : "border-slate-200"}`}><Menu className="h-5 w-5" /></button><div className="min-w-0"><h1 className="truncate text-lg font-bold sm:text-xl">{title}</h1><p className={`truncate text-xs ${darkContent ? "text-slate-400" : "text-slate-500"}`}>{subtitle}</p></div></div>
-        {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
+        <div className="flex shrink-0 items-center gap-2">{profile.role !== "kitchen" && <ServiceRequests profile={profile} />}{actions}</div>
       </header>
       {children}
     </div>
