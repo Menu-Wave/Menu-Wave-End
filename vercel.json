@@ -1,0 +1,7 @@
+{
+  "git": {
+    "deploymentEnabled": {
+      "feature/gaming-phase-1-recovery": false
+    }
+  }
+}
